@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"
+    integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap"
+    rel="stylesheet">
+
+
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+  <style>
+    body {
+      background-color: rgb(30, 0, 77);
+      font-family: "Tajawal", sans-serif;
+    }
+
+    .task {
+      display: flex;
+      background-color: white;
+      padding: 5px;
+      border-bottom: solid black 1px;
+      transition: box-shadow 0.2s;
+    }
+
+    .done {
+      background-color: rgb(158, 253, 160);
+
+    }
+
+    .task:hover {
+      box-shadow: 0px 3px 15px rgba(97, 97, 97, 0.843);
+    }
+
+
+    button.circle {
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 50%;
+      font-size: 20px;
+      box-shadow: 0px, 3px, 5px, rgba(168, 168, 168, 0.38);
+      line-height: 0;
+    }
+  </style>
+</head>
+
+<body style="margin: 0; padding: 0;">
+  <div style=" direction: rtl;">
+    <div id="center" style="display: flex; justify-content: center; align-items: center;">
+      <div class="table" style="background-color: rgb(239, 239, 239); width: 60%; margin-top: 130px; ">
+        <div id="header"
+          style="background-color: rgb(92, 52, 155); color: white; width: 100%; text-align: center;  padding-top: 8px; padding-bottom: 8px; ">
+          <h1 style="display: inline; ">مهامي</h1>
+          <button class="circle" id='add' style="float: right;  margin-right: 10px;">
+            <span class="material-symbols-outlined">
+              add
+            </span>
+          </button>
+        </div>
+
+        <div id="tasks" style="padding: 20px;">
+          <!-- <div class="task">
+            <div class="info" style="width: 70%; ">
+              <h2>قراءة كتاب</h2>
+              <div class="date">
+                <span class="material-symbols-outlined">
+                  calendar_month
+                </span>
+                <span>5/5/2016</span>
+
+              </div>
+            </div>
+            <div class="action"
+              style="width: 20%; display: flex; justify-content: space-between;  align-items: center; ">
+              <button class="circle" style="background-color: rgb(114, 0, 0); color: white;">
+                <span class="material-symbols-outlined">
+                  delete
+                </span>
+              </button>
+              <button class="circle" style="background-color: rgb(0, 150, 30); color: white;">
+                <span class="material-symbols-outlined">
+                  check
+                </span>
+              </button>
+              <button class="circle" style="background-color: rgb(0, 16, 197, 0.692); color: white;">
+                <span class="material-symbols-outlined">
+                  edit
+                </span>
+              </button>
+            </div>
+          </div> -->
+        </div>
+
+      </div>
+
+
+
+    </div>
+  </div>
+
+  <script>
+
+
+    let tasks = [
+      {
+        "title": "قراءة كتاب",
+        "date": "27 / 1 / 2024",
+        "isDone": false
+      },
+      {
+        "title": "انهاء المشروع",
+        "date": "27 / 1 / 2024",
+        "isDone": false
+      },
+      {
+        "title": "انهاء الكورس",
+        "date": "27 / 1 / 2024",
+        "isDone": false
+      },
+    ]
+
+    let rettasks =JSON.parse(localStorage.getItem("tasks")) 
+    rettasks==null? tasks=[] : tasks=rettasks
+  
+
+
+    function fill() {
+      let index = 0
+      document.getElementById("tasks").innerHTML = ""
+      for (task of tasks) {
+        let content = ` <div class="task ${task.isDone ? "done" : ""}">
+            <div class="info" style="width: 70%; ">
+              <h2>${task.title}</h2>
+              <div class="date">
+                <span class="material-symbols-outlined">
+                  calendar_month
+                </span>
+                <span>${task.date}</span>
+
+              </div>
+            </div>
+            <div class="action"
+              style="width: 20%; display: flex; justify-content: space-between;  align-items: center; ">
+              <button onclick='del(${index})'  class="circle" style="background-color: rgb(114, 0, 0); color: white;">
+                <span class="material-symbols-outlined">
+                  delete
+                </span>
+              </button>
+            ${task.isDone ? `   <button onclick='toggle(${index})'   class="circle" style="background-color: rgb(118, 0, 101); color: white;">
+                <span class="material-symbols-outlined">
+                  cancel
+                </span>
+              </button>` :
+            `   <button onclick='toggle(${index})'   class="circle" style="background-color: rgb(0, 150, 30); color: white;">
+                <span class="material-symbols-outlined">
+                  check
+                </span>
+              </button>`}
+
+
+
+              <button onclick='editTask(${index})'  class="circle" style="background-color: rgb(0, 16, 197, 0.692); color: white;">
+                <span class="material-symbols-outlined">
+                  edit
+                </span>
+              </button>
+            </div>
+          </div>`
+
+        document.getElementById("tasks").innerHTML += `${content}`
+        index++
+      }
+
+    }
+    fill()
+    document.getElementById("add").addEventListener('click', function () {
+      let now = new Date()
+      let date = now.getDate() + '/' + (now.getMonth() + 1) + '/' + now.getFullYear()
+
+      let taskName = prompt("إدخال عنوان المهمة")
+      let taskobj = {
+        "title": taskName,
+        "date": date,
+        "isDone": false
+      }
+      tasks.push(taskobj)
+     tostr()
+      fill()
+    })
+
+    function del(index) {
+      let con = confirm(`هل انت متأكد من حذف مهمة "${tasks[index].title}" ؟`)
+      if (con) {
+        tasks.splice(index, 1)
+        fill()
+         tostr()
+      }
+    }
+
+    function editTask(index) {
+
+      let newTitle = prompt("ماهي المهمة المعدلة", tasks[index].title)
+      let task = tasks[index]
+      task.title = newTitle
+      fill()
+       tostr()
+    }
+
+    function toggle(index) {
+      let task = tasks[index]
+      task.isDone =!task.isDone
+      fill()
+       tostr()
+    }
+function tostr() {
+   let tasksString = JSON.stringify(tasks)
+      localStorage.setItem("tasks",tasksString)
+}
+
+
+  </script>
+
+</body>
+
+</html>
